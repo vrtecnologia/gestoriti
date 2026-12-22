@@ -270,6 +270,21 @@ body.menu-recolhido .sb-rodape{justify-content:center;margin:0 10px;padding:12px
 .fx-barra{height:6px;border-radius:3px;background:var(--cinza-cl);margin-top:7px;overflow:hidden}.fx-barra i{display:block;height:100%;border-radius:3px}
 .fx-tab summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--azul);padding:4px 0}
 @media(max-width:820px){.fx-kpis{grid-template-columns:1fr 1fr 1fr;gap:8px}.fx-grupos{grid-template-columns:1fr}}
+/* Integração com sistemas */
+.ct-ten-cab{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:#374151;margin-bottom:5px}
+.ct-ten-cab .link-acao{margin-left:0}
+.ct-ten-lista{display:flex;flex-direction:column;gap:2px;max-height:210px;overflow:auto;border:1px solid var(--borda-forte);border-radius:8px;padding:6px 10px;background:#fff}
+.ct-ten-lista:empty{display:none}
+.form-grid .ct-ten{flex-direction:row;align-items:center;gap:8px;font-weight:500;padding:5px 0;cursor:pointer;color:var(--txt)}
+.form-grid .ct-ten input{width:17px;height:17px;padding:0;margin:0;flex:0 0 auto;accent-color:var(--azul)}
+.integ-linha{display:block;font-size:12px;margin-top:3px;line-height:1.4;overflow-wrap:anywhere}
+.integ-ok{color:var(--verde-txt)}.integ-erro{color:var(--vermelho-txt)}.integ-espera{color:var(--cinza)}
+.integ-linha .link-acao{margin-left:6px;font-size:12px}
+.integ-sis{padding-top:14px;margin-top:14px;border-top:1px solid var(--borda)}.integ-sis:first-child{border-top:none;margin-top:4px;padding-top:4px}
+.integ-sis h3{margin:0 0 8px!important;font-size:14px!important;color:var(--txt)!important;text-transform:none!important;letter-spacing:0!important}
+.integ-st{font-size:13px;margin-top:8px}
+@media(max-width:820px){.integ-linha .link-acao{display:inline-block;padding:6px 4px}
+  .tabela td.cel-integ{gap:3px}.tabela td.cel-integ br{display:none}.tabela td.cel-integ:before{margin-bottom:3px}}
 /* Contas por grupo */
 .gc-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .gc-card{padding:14px 16px}.gc-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:6px}
@@ -455,8 +470,8 @@ body.menu-recolhido .sb-rodape{justify-content:center;margin:0 10px;padding:12px
     </div>
     <nav id="sb-nav" aria-label="Módulos"><div class="sb-grupo"><div class="nav-grupo">Principal</div><a data-view="dash" data-tip="Dashboard" data-busca="dashboard inicio painel resumo indicadores servicos" onclick="irPara('dash')"><svg class="ico" aria-hidden="true"><use href="#i-dash"/></svg><span class="txt">Dashboard</span><span class="sb-badge oculto" data-badge="dash"></span></a><a data-view="agenda" data-tip="Agenda" data-busca="agenda calendario compromissos agendamento google" onclick="irPara('agenda')"><svg class="ico" aria-hidden="true"><use href="#i-agenda"/></svg><span class="txt">Agenda</span><span class="sb-badge oculto" data-badge="agenda"></span></a><a data-view="clientes" data-tip="Clientes" data-busca="clientes cadastro tomador cnpj cpf" onclick="irPara('clientes')"><svg class="ico" aria-hidden="true"><use href="#i-clientes"/></svg><span class="txt">Clientes</span><span class="sb-badge oculto" data-badge="clientes"></span></a><a data-view="os" data-tip="Ordens de serviço" data-busca="ordens de serviço os servicos atendimento" onclick="irPara('os')"><svg class="ico" aria-hidden="true"><use href="#i-os"/></svg><span class="txt">Ordens de serviço</span><span class="sb-badge oculto" data-badge="os"></span></a><a data-view="contratos" data-tip="Contratos" data-busca="contratos mensalidade cobranca recorrente" onclick="irPara('contratos')"><svg class="ico" aria-hidden="true"><use href="#i-contratos"/></svg><span class="txt">Contratos</span><span class="sb-badge oculto" data-badge="contratos"></span></a><a data-view="equip" data-tip="Equipamentos" data-busca="equipamentos computador notebook patrimonio inventario" onclick="irPara('equip')"><svg class="ico" aria-hidden="true"><use href="#i-equip"/></svg><span class="txt">Equipamentos</span><span class="sb-badge oculto" data-badge="equip"></span></a></div><div class="sb-grupo"><div class="nav-grupo">Financeiro</div><a data-view="notas" data-tip="Notas fiscais" data-busca="notas fiscais nfse nota fiscal emissor" onclick="irPara('notas')"><svg class="ico" aria-hidden="true"><use href="#i-notas"/></svg><span class="txt">Notas fiscais</span><span class="sb-badge oculto" data-badge="notas"></span></a><a data-view="recibos" data-tip="Recibos" data-busca="recibos recibo venda servico" onclick="irPara('recibos')"><svg class="ico" aria-hidden="true"><use href="#i-recibos"/></svg><span class="txt">Recibos</span><span class="sb-badge oculto" data-badge="recibos"></span></a><a data-view="contas" data-tip="Contas a pagar" data-busca="contas a pagar despesas pagamentos boletos vencimento" onclick="irPara('contas')"><svg class="ico" aria-hidden="true"><use href="#i-pagar"/></svg><span class="txt">Contas a pagar</span><span class="sb-badge oculto" data-badge="contas"></span></a><a data-view="receber" data-tip="Contas a receber" data-busca="contas a receber recebimentos cobrancas atrasados" onclick="irPara('receber')"><svg class="ico" aria-hidden="true"><use href="#i-receber"/></svg><span class="txt">Contas a receber</span><span class="sb-badge oculto" data-badge="receber"></span></a></div><div class="sb-grupo"><div class="nav-grupo">Sistema</div><a data-view="config" data-tip="Configurações" data-busca="configurações ajustes sincronizacao github google backup emitente" onclick="irPara('config')"><svg class="ico" aria-hidden="true"><use href="#i-config"/></svg><span class="txt">Configurações</span><span class="sb-badge oculto" data-badge="config"></span></a></div><div class="sb-vazio oculto" id="sb-vazio">Nenhum módulo encontrado.</div></nav>
     <div class="sb-rodape">
-      <img class="sb-vr" src="data:image/png;base64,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" alt="VR Tecnologia" data-tip="VR Tecnologia · v9.0">
-      <div class="sb-rod-txt"><strong>VR Tecnologia</strong><span>Gestor de TI · v9.0</span></div>
+      <img class="sb-vr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAbpElEQVR42tV6ebDk11Xed86997f08vY3b+bNKnlGmlUeLZY0Y2GQjY0d24BxbFFlCBRJUTYkoagkLCGFqQCVSkJCZSHBJkUwxkRG2MRIsrAleZO1WGON9n1Gs69v79fdv+Xee07+6DczbzQSRTkJVXT1H6+73q/v/e4531m+c0lV8Xf5Zb/H51QViovgiYgIoL99APQ9WUC/572GEFWVCExEzET0t2QBhahyVUqeMiiGmWPHn3/k6MtPsYSJqanxtVtGr9mbTmyBZ0oygY/RO7a9Xt84m6XNCJpb7rXytGEvrVirLncrZ6mVJYCqKilExFoLQEQAMPPgiN8Mqv0bHjjASrCGgEoXXzn69N3nX3oo7ZxYnj+7ODPePbWJzHvXDr1f45g4rnzlnAEkTVNiUwaNpBPt5vFl/6k//J8vvPCCS/O37t59x0d+5JrRtAKWag/ldsoExBhFxDl3ccd/vZX+Ri4URSvvnXOOCViqjz742H2/j5nnpxs+JW+Sxkydd+zaq97xU9O7PyJkIyi1KSSAbb8fNHXemC8/8J277nvwyRdf65feOjcxMjI1PrR5evSD733f+2/aKkDf+yHnIKKqxpjB0iJCKwT7v3EhIjaGSGNdmbAwf+aQnz+9jmQSxFXw1fJ4w545d2T2yIsbrjfR+6hUek2VKSFYq4ZPzJVf/PoT9z367JpNb5netn5pafn04sK5k0uvnuk89vSnP3fV1B0fes+H9+1Z7BbtLDHWiAgTg1B7b42x1n4vAC5SlQnWEBMNPnfm5pzoeKPtyiXti2VKbLV2pNk/c+jU899cu+t2rj0RE3EMahPbB77+yNPPHj6x/tq9kg6dWY5JY8LZdkpxOLXnjr16z7eePDlXHDj49Mf+3rv3XDXlQ6hq38hSJjYM4r8ubvDrPD3EGETqqGWQCISowQupUvQMZZchGRqd2tbTtAT6seDMkeGE/Lq29o8/c+rRL5tyzjkHm4l1vaqCqgUePXjw9MKCaeTquKwrQ5S3mn0v80UxtuWqbTfdenSp/q93fu13/uRL/+PubzlrjbNRAxAgFaRecSdALuzz4sv8xm/8xqWwUJW+ijYxXskLjCERkKhhcIwgAhjEzXZy4sgLKM40skpiUGWXQGI/1jHjtD02xWu2h8hgE6HOGEf01QPPnV0uaqKyrhyRBl9VVZKmZLDcX+55SYen1mzY/MiBJw4fP9EJ/Vuu25my8aEHCcwGZCPRRSOsZsQqAKRVr0ycs9YaJrYkQMZkLCMGaIRCYJUiOWlo/9QrBzL01ddjY+2yLHv9Ympq7eJSuRzd1I5bmThKTF0SQkXGnVuuHnn84OJSOdyeQCQVMjbxPtShThwnWR5El7vLU2vXGme/eNdfRML1u7c3EydsrMmIJIqSEoNAl/nSahfSRrtpUyt1oCAsAu9DCBoCGEgsiEAaQ1C1k1t2BDPar1NOkjJ0g0TLGVRElhaOP1McOUBcUlwGqjp0VOXG7ZsnclPPznMRcpNasoaMMcwggtFQc+wzBa9yenZh777v++3f/f3f+vSfnOsG5axfhxjVQli9anwdE1ZbQFB7QAlExFHhfQDEWlaQCkBGSa01ZJSauZ85Wc6fbaZ1r7OQJGmeNxeXlpPM+kCzy/X07pusbUZi0UDgDWNj7aHRzDaPHT1WFCUb1FXfJZRnqQH3+v3EJFne6JfV2NjE7OLCLTffeuf/+rNOLfvfdp1ViT4mSQIVgED8Ji6kAh4QnsCGHRlnrbUgVuKqDsSm9rWzRoVANGT5xKsvxHBWY5W7lrOu2+u0Wy5G7S701294iw5vDJqkzhW+RzDXbd28a/u169dNHT/y0unTR9tDmeEIIWNSX6sBlVXt0nxxuQtQ1hhat+Gqe+65rzk69Y7rtuap0yhEAFjA/MYAIGDEIoAMHNeKmX790smFs52OzZMkS4nJGMOkZRmZjBtqd84dW5471Mi7juArTR0MBYnRqCulMbL9lsor26SOdcJqiUdayY7t05/40O033nbzoVcPHzv0ijXcHhrvd0sQkbFFVWfNnEEzc/OtkbGh4fGHv/nwhk3rdm6aVhE2BGUlrDbB5S4UAeM4MYdOzN/7jef+8K6//Pef+oM/u++BFw+fzdtTY2PDDcekopxaNuTsxHBz/vSLsZ5PDMPHPKFQ9UnJmHS2wLrr9sM0ok0y20gIROJ7fQdTMk+MND7ynv1bt+545slnT5+dbTTbY2Njc4vzNkvzNIXGxNn5+a5z2ejI6CsvvjY+MbFjy5Svgkns69LyZWHUK9ca1Zh/+9+++Jv/8T/3Ocsn13Jz+PnDx79091em16674dqN3tfOmRCIIszo+LkTzy6dfq2d2tRqrArxMU3SEDHbLTu1md55vUEjBDISKXibGmPZkvG1QGT7lsl9+2+L3j388Dfruly/cb0y1aHKnQs+pnkbJqnK+qUXX9xx9Zab976lqn3qLC7PaJcARFAZY9PZ//SZuz9/7yPT1+zx2fCyUkGJbYy02yOPPvSt22/du2FyXJWISIUU1dTGycNPPd7rnNuwpll1FrOkKYFcs1GQnpyZvWbvDcRDbJsMC04QV8oSEk6ZOFAjMzfdtGl0bOO3vvXVNEsbw8OHDr22ZmKiLKtme2RpuZem+fDoyNcf/OpIbt5+w67lfm2ZmPkNwmgQZWuePt1/+PnTPWVvs0JdTY2CkuiyvliTtQ4dOlYWJRNihBhLnJvm5rXb9nszPNcrXXMEkhMnQavMVE05c+Lg/Yo+BwFTWURhJyqhqDhEjkgMhpyudeaO9+7++E98qDd3/PSRw2/dtWtxdk5iXFxYFCFxadoe58bQgZdOH5npNbLkddXnJQC1iCX9yiMHnjt83A0NL1WxEoWxogR2PqgSLSwsea8MMA8eTcBj117/3uboVWcXak5GImWwae1DyvWw7Rw+8FdUzwIlCJ5sYBOU1bDNDAMkgqD9Xr2p4X7ujvf9gw99oDdztukSAI2sSUQ2cUHQ92FsetOB51/56rceNkyq4Y0AqMLQyT4/9N3n5nrddHhMjQOxEojZWdNI7ezZM2un1jQbqUQYRiUIakRTt2H3yJYb+tJerFhMGmGiiKUwzFWcOzLz5DcFy1VR2ESVoS6xSUJMKl68N5YdxYX5uQ2t9B/+2Lt+4OYbX3zyibFWM8+SVqvJQAhVHWpKs6NnZ77+6BOdOhqb6Kp6iC/uPyP+xuPPvXT4WDY0TFlKzhpjNPiGY9RdlIubJ0d3XrPNWC6LGqoERBDEwbQ3X7NvaHzH2UWJ1gUNpEiJcpUJR0cO3M8zL1suE8cEGKK6KnxdUEJqwSyNPGmkeaz8xpHmP/tHH81jP5b9otv1VVlVPWskz12/LtWlr5w8/+2nniNiiVcAiDE66Ne+8eCpmZnG8HDf+0gAQWLMHVdLc37h3E9/9MfWjI1A4BJWopShUUShpeabrx/delvP515EEQ3ICthL06lfPnn66a8xd4JUpKJRATBHGK0odoueQBvNBoGNYt/2NT/14R/pzJwJvqqLrmPJHBDLhfn5fGR0vl9+7ZEnCMAqBCsA2NBiSYdeOxGJ1Lp+VfsoosJEGiPX5eax5o+//7bcaqy9S6yIOEJiQCJQQrZucsu+8TVXd33BrAZAVIiQVkNZ+drLj0jvPIc+R2EPZ3IDFh9gEtjEq9ahZkescF5+9qPvXDfazqzJrR1qJKi7i7Oni6Lr8sZiFZ45dOJ8P7LhywCogNkcfOlkgBufXBNAQqqkbI1zpru4OJS5W9967ZqhxNBKPc6Ar70lNkSwTsWNrN89unH7QlGlzQZihAgZY41ymI/9kwtHnjFScASDOAgiCbESO5eCbISCIqJ34C1j6duu2yX9XmqVNfSW5tQXY2PDEbrUKc51ypfPLhCbi4oODxQHAN89+JgXarTGYhTnrCGJVT8xMBpHGun7f+idZVmDYVIHwDCpQlUjQclJUB0eb2+7MaTrZ5aRplmoSxC7xLjYm8zCM9/886I+TdYLR7WqNiWbkEaFMCgxCcAgBIQ66h3v218unKq6c3WxXFWlMZxYp17yvDnX6T72ne9c1CwuAgCAo6dPdnpViEYiWWYLCcWyiXXGSC3237ij9jXxSjGuKknimElBxJaYAZ645qYNu999rpuqSZSBxBnmJmubqtkjB4uzT4Nmo/HemmiYwBlbBzI00B2MGhdEIuH2vVc1uVcszoa6b4yNQv3lvlOeXLNmdm7uwMEnVoS1SxxQAFhY7gqxNQ4ghRhLzVYrVvXiwlyeOxZJ0wyAKomo6MpPWGtERY0BmBtDW278/skte07MlenQeFSVUGRWUXY2Tg6fevyheuG0MfaiExJ0dVFAQJImTCiiXLVxXfBFUZTEJssaWZYzQaOEqHJlIhuE1YX5hSCqZIJoCDGIpEniJbAxV1+1JWVmy1ERREVBxCAMHNHXZVXXIYYo7NZubE+/ZS42gh0temVd9PMkYY3Dzcbhl15Z6hZG2YVgAbrw1ovbv9BqOcO7d+xQQhUiDINJJIYobJIo2u0VwCVR81ImLqtSFAIWcAhSl7WKSKhHR4b27NlTY0A0KAGGmImJoIBq4myauAjykZGMjVz9VjO59WSPspGpQFmvlF4FcDI1uS5LsxC6vvYrLbqCAL68TVcBgN27dmZZM4KIuA6+8qH2QYkArgePX1lKEFsRImLnEmMcDZhSx3be3LxxcwCEoApiwkV1QAXi2RARrE0S1wKajQ07x7fecmheFmMLjTXp6KakvX5mvhpfszFLWtY1XZpDsOJBqnxpE6ISWIMC69ZNGeeiQkHRy6BJVCKA6jq8sS7ExooIM1trGEQQQHzwA6EvQqFkXndgRPABhtUaVQQw1CTtTdtuee/8zPnzi6+0lEOd9hULka+avMp5izqSMYgKopX3oDxWgMAMo1DAWBaNQQzIEIXEJRI1DDD7cEkFWm2BKBJjJIL3XkWsdQCJagihrioGWahjZazYfWVZ62AMqxAoko2UCRqN6e23vu9jdmrvST/5zBkzg3W79//o9C3vwdQWsFuRyujC4rpKmFIYQwoURSGqKqTKpMxshKAiMAYrDSW93gLigwgpUJYlsdrEAWStJTYaowMs60rMEpYVGAQm9bUywxoGKVytZJHnG6/bd8cGWTyjvmKX2rH1kAYiqyXIhcUvCj06+JsgEcyRUPuajWVjVFWjiEoIYeDfdLnMeOlDYo1zxhiTZ5kg+liTiksac/ML33n88ffv/EDVX84bje7SUnNoDMQrSyrIGiK+QEswGUIOJDZrY+1aYMA5B7UCK4DhAYeulDIJzHUMxrrDJ44HaJI6ibHVzCsfjOE8z7SuhltTryfx4BRarYaFagiW2VmrAlFqtdu9fvnc8y+QiGEGkGUZDSRtGkQRAg/kJr0QGcnAAgmQAkNAG2gBuVIGYr148KsHOnrRkYwXiaqPHji4sLBgDBlrRQUafV30uwtaLNVl/4ooRARgfGw0sUYqH6pKozBbhsnyJtv0/NwSmNkmZb9n0xQgFQEgMaoMvAkENRiEFF05TiEIQRPAADzweXtx26SgK5V9NjbrEB189oXah9S51Brva2tNag3qYmS4OT4ytFpdvGSBzeunh5oZQYL3VVla45So9rE1PFxFfezlo8pOwABiCIN8oEq6KhcxYIAVYV/5UobVi4lLacUEspKK6DJrxCggfu303HxRDQ0Np86oeGbWqMxEGqYnx27cu2f11OMSgBtuvCG1RmPdbuYxBBUFmaVekaSNvsedd3/VMHPaBIz3YfC8MUxMVyZ2yKpUiYshH9CLc8GVXevlWcyLeqJ7HviG2rzRaomv6rI0bEIMhlF1O+3M3LZ/HwAmXgWAWaLs37VNQrEwe77daBC0rEprEyKr7BYL/+2Dz50rBcZEMMgysYpeiONXcFHoAozLS4VB7TMgy6onV9jDMM6cmuvc/ZWvqc1gOIYaIhBxxiTWVL3FoZR3bVmvEi8eHF+c5Izldmp8pCqKqiyYSFQN20ajyTYJsLPdcN9jzy7XKkCSOKw+zTca6VwxjrjcV/RiMbHCmAEfQgwPP3Lg2JnzptEE2DIcM6IY5n6/5yy2btnYsFC5oqVk5gDctn//1OTE/Pz5LEsbWdYv+1UIUSlvD3M+9Ok/+tOj55crlUEqIbpc57744eLmL2x4QObXwVFcehMAUIjx0LEzn/v8n5PLskbbXxjIioINlhbn10+tfef33aYAiN8AQFT94PffeN3WqWpxzkid506g3e5yDHWSNTkfeubV4/c++FAgDiLeC0EoekSBDthLAKlCISt05lXOP/CTwTdQJQgQJEQRA/ioIYg15r985s7vvnpsfM2G4BGUy4DALAzD5BB3bb3mHW/ba1RXy7t88Ug4xuumWzfumB7L1HcXQ9VvNLI8s5AaRDZtbdi663N/cd99D72UMItKFCBGDXohfq4wMkIFQRAGXIi64mxBEXWFICGGGGuVIDH6KKTqI9/32BOf+dL9k1fvUZMCTJwEkwZjTOaWO/Njzey2m29Y00wlxtXEu2QLZ0wlsu+tO3Zv2+y0jmU3FJ12KxWEqiqFSYwt1P7qv/43Dzz1XJJaY1lMStYBAlGIEpShpBRD9DEORlpREQQxQgZTHlEDaF3Dx8xmhq0XZWu+9uTTP/OLn1y/dWfX4+iJ0+NjE/3SO+diDAlhaebs1k0b3/f9N0cRhXmTCQ1IRd61d9sNu7ZS0W0lQOwvzp1XDd3+8ukzp5Z6vWx0LB2ffM+P//y9B59djBoNgUlVQAGIkBjrOvrgXJrYdBAdiMEGxiJxsAYshCImJk+QaT84Q9aZz3/76Z/9l7/GY6OlaOX9xo2bZubn2kMN9VVGKBZmhpPk/e/+vmvXjhQhCuhNp5QGHKO+e/8N2zZOnTvySqJ1rLtFr0PwWeISaxY6y4dPnN5x0y0f/plf/IO77j/T63cUkS3YgRhgkyRJkqgghkioCYERaCDqrhS9CmNhSEAl7HIdvvDQU//8k78Z87HFCt3Sr5/eUJT18nJnfHhI63I04f7Mmdtu2vuB29/eV1Vj2L7JmFUBZ3l2qdq/feMPvX1HXJ4PSzOp1AkLgkeset1Ov98fX7exr2bjzut/6Zd//YMf+4W7H3n+fAjLKoE4gOo6iAgRrBFGNPAW0URvEVdCJ1NMUAFVijN19S9+57M//fO/7NpTVciv3XFDa3jy7Lk57/1wu3XiyKFrN0/PHj+8aXz04z/xw9vGGmU9cMw3mZER4Gs0mnaxW77jxj39EL7ywP1rp6fPzM5OTkwYMholz7Lgw8LCYntoaHrrtvlu97N/9Ed/+eUHO6U0RieHR1rOGWWCxKoqDTOIVRAiQFYJAShJC6Y5jzv/6rFP/NInv/PUC1t37l3qxdHRqVcPHx8eGT979LX1WzYahHppQftdvzT3K//04x991y1FDKlzbEggbnUjeUmtvpDjyyokqZ0t/Cf/w+/dec/9G6697uxs17jGzNzc3j17Tpw6ljnbaObHTxxbOzWZZuni7Pmis9hK7fXXvuWdb7/5Hftu2bF5TQ5EwF6I9BEQYKZGX/C5L9x751/cc3p20STNVnMkeDKcFt1ievOmw2eOj0+MFkVnOOHJVvr4A3/1K7/wj//VP/lYajiKGOZKvGpsmeyNL3vEKARmI2VVpWn+0umZX/93v/fgY0+Nb9w216nXbdh46tjRVruR57bT6WTNrAqhlkggA00MoSqqpdmGoW1b1u/aevWOq7e1mk2XZoUPC53eqdmZ5w4defbZ50sytU2i8PjktDNJb6lPYvI075UFmsY4UFW0jJx99cUPvvMdv/WrP7d+YihUkY0PIaRZJogp0jcAIIAoSAOzQERhwfa7r576rd/91IPfeWbLzrednZ0dGRqqq+5yd2lkuA1LMMaDKh9iVFJYgGKtvmKJCVFukrqsKwnGWpPmwlyEut/tt4dHW+2RqvRFUbCxjbwVVSMkakwaedlbbMTQP39y3+5dv/1rP7dny9rCB8PELFAxzArmCyXvZQAGjZOBMAIgGgnsSuIDL5z97398111fvv/q7bvKsnCWs2Ze1IUSLXV7QmyzHGyZDBSsRKSGyAhiUZdVWcdgE2cSp8wEWLYSJJR1s9Fotdq9XndxaSFrN12e9It+4rjt7NFnnvzJD334lz7+Y9vWTzAQNahGw+aCCMd4MwAEVY0GkQlQVgxqTxw53/mdT3/2i3d/WdgNrVknNjFZs1vWyrzSzTCTQkVVVGmgdltSsGFrrXFGY6xqLyFY66pemSVJ4tzi4qJL7MjYUOGrfrGcOdtdmu2cO/crn/jEz37k9qnhdkLol11rKEszoWhwoWp9QxIHKKB1KB2z40EpY1ShIaoz893qj7/whc/97y+/eOTM8NotYxuunlnswpg8S+uyLHpd8XWapnneAnFR+bL21jpmWDbMQIjeewKMda1mOwTf6/eZiSFJYluNdGHh/Nkjh3du3/bxn/zgD//geyZTkBfHGmJlnLHWKoRABIby6lS2mgORoEGEiA3x4P8JiF6CL9OmAdJ7H3388/c88Jdf/+5Sp7pq79u8oCj6lqAhMIIxhtgojIKECGRiqCkIMywQowiBrU0ajeWy31vurpmcmBwdnjt54syx16bGJ/fdtOfHf/QHPnTr3mXR0NemE2NgrAVCVDFkB1rS624OrY5CXlRAFjAKxKissIagCunH2CVYTscPzS/dee8D33785SdfOX7+3PmRyTVjIyOG1TIFiVVVe1Gyho0jWF9VJobE2tRZhdZQIa2hnCYqcWHmfFhYGG7kN++85od/8O3vvf1dm8dtN8bcGBWJ3ltLta+dtdYmKwd/xb2nywBUZWFsxjaJQBRlgSMQAjhA6+ijcGpck4GXF+Odd33hke8+c+zU+U63W8cYiVzeTJtDnDgPUqGma/jKQ2rDYEiIdRVqYnSWl4KvR4faQ2k63Ur3X7/7p+74+9dMjwaBhMgaYQhExiBGX9fBgK3NjDUrueryNmQ1gNoXpXENMdYDTDAAx8ioV9px5hiE2fkYq4ihPJkv9U+/+KVnXz58arbzyomTM51+X0mNUeMMklQdVAARrXxdBKlSZxpJsm5yfP3k+PqJkX3X7frAD90+lRkg9rrLjSwjcb6q1ME4E0ktWwjqojLGujSFQvjKCvRSJvYgAmwQRKwEW4ZAA0AKjsEz2wt3CNmHoMYkTABenSufeuHFZ1585bUTx+eWemUIwUt3rmstp4nLcpflabPlxoeGnaH33P4Dt960cwSwQCXiq7qRMnNEFQGLJANJ7Us21rItir6zqXUOsqLY6JsCuNTfrVb+9PIrgCsdrRIIENUQRaHGGrvKsEsRi4udufOzouqcGRkemZgcaa4yfBXDwBusYUN0oT2+0PiTrNIceXWZc+XtP/p/cvlbV70GDSrzZX29SBRZWZqZ6PJLS3/7d6f/Bjd9X/ezRP+fLobT3/Xr9/8H6lG0SRuKoEsAAAAASUVORK5CYII=" alt="VR Tecnologia" data-tip="VR Tecnologia · v9.1">
+      <div class="sb-rod-txt"><strong>VR Tecnologia</strong><span>Gestor de TI · v9.1</span></div>
       <button class="sb-opcoes" onclick="alternarOpcoesMenu(event)" aria-label="Opções" aria-haspopup="menu" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-dots"/></svg></button>
       <div class="sb-pop oculto" id="sb-pop" role="menu">
         <button role="menuitem" onclick="fecharOpcoesMenu();nuvemCarregar(true)"><svg class="ico" aria-hidden="true"><use href="#i-sync"/></svg>Sincronizar agora</button>
@@ -639,7 +654,7 @@ body.menu-recolhido .sb-rodape{justify-content:center;margin:0 10px;padding:12px
         <div class="campo">M&ecirc;s<input type="month" id="rec-filtro-mes" onchange="mudouMesFiltro('rec')"></div>
         <div class="campo">Vencimento<select id="rec-filtro-venc" onchange="mudouVenc('rec')"><option value="">Todos</option><option value="vencidas">Vencidas</option><option value="hoje">Vence hoje</option><option value="7">Próximos 7 dias</option><option value="30">Próximos 30 dias</option><option value="periodo">Período…</option></select></div><div class="campo" id="rec-venc-per" style="display:none">De / até<span style="display:flex;gap:6px"><input type="date" id="rec-venc-de" onchange="renderVencP('rec')"><input type="date" id="rec-venc-ate" onchange="renderVencP('rec')"></span></div>
         <div class="campo">Grupo<select id="rec-filtro-grupo" onchange="renderReceber()"><option value="">Todos</option><option value="NFSe">NFSe</option><option value="Email">Email</option><option value="RS">RS (Recibo Serviço)</option><option value="RV">RV (Recibo Venda)</option></select></div>
-        <div class="campo">Status<select id="rec-filtro-status" onchange="renderReceber()"><option value="">Todos</option><option value="pendente">A receber</option><option value="recebido">Recebidos</option></select></div>
+        <div class="campo">Status<select id="rec-filtro-status" onchange="renderReceber()"><option value="">Todos</option><option value="pendente">A receber</option><option value="recebido">Recebidos</option><option value="aviso">Aviso a sistema pendente</option></select></div>
         <button class="btn btn-secundario" onclick="limparFiltroReceber()">Limpar</button>
         <button class="btn btn-primario" onclick="imprimirRelatorioReceber()">🖨️ Relatório</button>
       </div><span class="dim" id="rec-contador" style="font-size:13px"></span></div>
@@ -710,6 +725,12 @@ body.menu-recolhido .sb-rodape{justify-content:center;margin:0 10px;padding:12px
           <button class="btn btn-secundario" onclick="window.open('https://www.nfse.gov.br/EmissorNacional/Login','_blank')">🌐 Abrir Emissor Nacional</button>
         </div>
         <p class="aviso">💡 Você é <b>MEI e usa login gov.br</b>. Como MEI, o <b>ISS já está incluído no seu DAS mensal</b> (valor fixo), então a nota <b>não destaca alíquota de ISS</b>. Ao clicar em "Emitir NFS-e" o programa prepara os dados e abre o Emissor Nacional; você emite com sua conta gov.br e cola o número da nota de volta. O código <b>010701</b> é sugestão para suporte técnico (item 1.07) — confirme com seu contador.</p>
+      </div>
+
+      <div class="card" id="cfg-integracoes">
+        <h2>🔗 Integração com sistemas (VRMEDSUITE e VRCOMMERCE)</h2>
+        <p class="dim">Os contratos de <b>Sistemas</b> marcam quais tenants cobrem. Quando a cobrança é marcada como <b>recebida</b> em Contas a receber, o Gestor dá o <b>"Pagou"</b> nesses tenants. O token é gerado no próprio sistema (VRMEDSUITE: <b>Clínicas → Integração com o Gestor de TI</b>; VRCOMMERCE: <b>Configurações → Empresas → Integração com o Gestor de TI</b>) e fica guardado nos seus dados, que vão criptografados para a nuvem.</p>
+        <div id="integ-sistemas"></div>
       </div>
 
       <div class="card">
@@ -887,7 +908,12 @@ body.menu-recolhido .sb-rodape{justify-content:center;margin:0 10px;padding:12px
     <label>NFS-e emitida por<select id="ct-emitente"></select></label>
     <label>Situa&ccedil;&atilde;o<select id="ct-ativo"><option value="1">Ativo</option><option value="0">Inativo</option></select></label>
     <label>Tipo de servi&ccedil;o<select id="ct-tiposerv" onchange="ctToggleSistema()"><option value="">&mdash; selecione &mdash;</option><option value="ambiente">TI / Ambiente</option><option value="desenvolvimento">Desenvolvimento</option><option value="sistemas">Sistemas</option></select></label>
-    <label id="ct-sistema-wrap" class="oculto">Sistema<select id="ct-sistema"><option value="">&mdash; selecione &mdash;</option><option value="vrmedsuite">VRMEDSUITE</option><option value="vrcommerce">VRCOMMERCE</option></select></label>
+    <label id="ct-sistema-wrap" class="oculto">Sistema<select id="ct-sistema" onchange="ctRenderTenants([]);ctAtualizarTenants(true)"><option value="">&mdash; selecione &mdash;</option><option value="vrmedsuite">VRMEDSUITE</option><option value="vrcommerce">VRCOMMERCE</option></select></label>
+    <div id="ct-tenants-wrap" class="col2 oculto">
+      <div class="ct-ten-cab"><span>Tenants que este contrato cobre</span><span class="link-acao" onclick="ctAtualizarTenants()">Atualizar lista</span></div>
+      <div id="ct-tenants" class="ct-ten-lista"></div>
+      <p class="dim" id="ct-tenants-info" style="margin-top:6px"></p>
+    </div>
     <label class="col2">Descri&ccedil;&atilde;o do servi&ccedil;o (vai na nota / no e-mail)<input id="ct-desc" placeholder="vazio = usa a descri&ccedil;&atilde;o padr&atilde;o das Configura&ccedil;&otilde;es"></label>
     <label class="col2">Observa&ccedil;&otilde;es<textarea id="ct-obs" rows="2"></textarea></label>
   </div>
@@ -1498,7 +1524,8 @@ function renderInicio(){
   const pagMes=pagPend.filter(c=>String(c.venc||'').slice(0,7)===mes);
   const pagVenc=pagPend.filter(c=>c.venc&&c.venc<hoje);
   const notasPortal=DB.notas.filter(n=>n.status==='portal');
-  const pend=recVenc.length+pagVenc.length+notasPortal.length;
+  const avisosPend=avisosPendentes();
+  const pend=recVenc.length+pagVenc.length+notasPortal.length+avisosPend.length;
   const soma=(l,f)=>l.reduce((a,x)=>a+f(x),0);
   const pl=(n,s,p)=>n+' '+(n===1?s:p);
   const kpi=(ico,rot,val,sub,acao,cls)=>`<button class="kpi ${cls||''}" onclick="${acao}"><div class="rot"><svg class="ico" aria-hidden="true"><use href="#${ico}"/></svg>${rot}</div><div class="val">${val}</div><div class="sub">${sub}</div></button>`;
@@ -1507,7 +1534,7 @@ function renderInicio(){
   o+=kpi('i-entrada','A receber',brl(soma(recMes,i=>i.valor)),pl(recMes.length,'lançamento','lançamentos')+' em '+nomeMes.toLowerCase(),"irParaContasMes('rec')");
   o+=kpi('i-saida','A pagar',brl(soma(pagMes,c=>faltaConta(c))),pl(pagMes.length,'conta','contas')+' em '+nomeMes.toLowerCase(),"irParaContasMes('ca')");
   o+=kpi('i-clientes','Contratos ativos',String(ativos.length),'de '+pl(DB.contratos.length,'contrato','contratos')+' cadastrados',"irPara('contratos')");
-  const partes=[];if(recVenc.length)partes.push(recVenc.length+' a receber atrasado(s)');if(pagVenc.length)partes.push(pagVenc.length+' conta(s) vencida(s)');if(notasPortal.length)partes.push(notasPortal.length+' nota(s) a emitir');
+  const partes=[];if(avisosPend.length)partes.push(avisosPend.length+' aviso(s) de pagamento a sistema pendente(s)');if(recVenc.length)partes.push(recVenc.length+' a receber atrasado(s)');if(pagVenc.length)partes.push(pagVenc.length+' conta(s) vencida(s)');if(notasPortal.length)partes.push(notasPortal.length+' nota(s) a emitir');
   o+=kpi('i-notas','Pendências',String(pend),partes.join(' · ')||'nada exige atenção agora',pend?"irParaPendencia()":"",pend?'alerta':'');
   o+='</div>';
   // atalhos
@@ -1537,6 +1564,8 @@ function irParaContas(aba){showView(aba);window.scrollTo(0,0);}
 function irParaContasMes(px){irParaContas(px==='rec'?'receber':'contas');const m=document.getElementById(px+'-filtro-mes'),st=document.getElementById(px+'-filtro-status');
   if(m){m.value=document.getElementById('ini-mes').value||mesAtualStr();if(st)st.value='pendente';mudouMesFiltro(px);}}
 function irParaPendencia(){const hoje=fmtData(new Date());
+  if(avisosPendentes().length){irParaContas('receber');const m=document.getElementById('rec-filtro-mes'),st=document.getElementById('rec-filtro-status'),v=document.getElementById('rec-filtro-venc');
+    if(m)m.value='';if(v)v.value='';if(st)st.value='aviso';renderReceber();return;}
   if(montarReceber().some(i=>!i.recebido&&i.data&&i.data<hoje)){irParaContas('receber');const s=document.getElementById('rec-filtro-venc');if(s){s.value='vencidas';mudouVenc('rec');}return;}
   if(DB.contas.some(c=>c.status!=='pago'&&c.venc&&c.venc<hoje)){irParaContas('contas');const s=document.getElementById('ca-filtro-venc');if(s){s.value='vencidas';mudouVenc('ca');}return;}
   irPara('notas');const s=document.getElementById('nt-filtro-status');if(s){s.value='portal';renderNotas();}}
@@ -1743,6 +1772,141 @@ function renderGruposContas(box,L,ano,sit){
   h+=`<div class="gc-grade">${lista.map(g=>`<section class="bloco gc-card"><div class="gc-top"><div><div class="gc-nome">${esc(g.nome)}</div><div class="gc-sub">${g.nomes.length} conta(s): ${esc(g.nomes.slice(0,3).join(', '))}${g.nomes.length>3?'\u2026':''}</div></div>${seloTend(g.t)}</div>${mini(g)}<div class="gc-rod"><span>Total ${ano}</span><b>${brl(g.tot)}</b>${cm>=0&&cm<12?`<span>\u00b7 ${MESES[cm].slice(0,3)}: <b>${brl(g.m[cm])}</b></span>`:''}</div></section>`).join('')}</div>`;
   h+=`<details class="fx-tab card" style="margin-top:18px"><summary>Ver em tabela (grupo \u00d7 m\u00eas)</summary><div style="overflow-x:auto;margin-top:10px"><table class="tabela gc-tab"><thead><tr><th>Grupo</th>${MESES.map(m=>`<th class="num">${m.slice(0,3)}</th>`).join('')}<th class="num">Total</th></tr></thead><tbody>${lista.concat([{nome:'Total',m:totM,tot:totM.reduce((a,b)=>a+b,0),total:true}]).map(g=>`<tr${g.total?' class="tot"':''}><td><b>${esc(g.nome)}</b></td>${g.m.map(v=>`<td class="num">${v?brl(v).replace('R$\u00a0','').replace('R$ ',''):'\u2014'}</td>`).join('')}<td class="num"><b>${brl(g.tot)}</b></td></tr>`).join('')}</tbody></table></div></details>`;
   box.innerHTML=h;}
+
+// ================== Integração com VRMEDSUITE / VRCOMMERCE ==================
+// Os sistemas expõem /api/gestor/v1 (lista de tenants e "Pagou"), com token Bearer gerado neles.
+// Cada aviso leva a chave da cobrança como referência: o sistema não avança o mês duas vezes com a mesma.
+const INTEG_PADRAO={vrmedsuite:'https://vrmedsuite.com.br',vrcommerce:'https://vrcommerce.com.br'};
+const AVISANDO=new Set();
+function fmtDataHoraBR(iso){if(!iso)return '';const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});}
+function integReg(sis){if(!DB.config.integracoes)DB.config.integracoes={};return DB.config.integracoes[sis]||(DB.config.integracoes[sis]={});}
+function integCfg(sis){const i=(DB.config.integracoes||{})[sis]||{};return{url:String(i.url||INTEG_PADRAO[sis]||'').trim().replace(/\/+$/,''),token:String(i.token||'').trim()};}
+function integPronta(sis){const c=integCfg(sis);return !!(c.url&&c.token);}
+async function integChamar(sis,caminho,opcoes){
+  const c=integCfg(sis),nome=SISTEMAS_CT[sis]||sis;
+  if(!c.url||!c.token)throw new Error('integra\u00e7\u00e3o com o '+nome+' n\u00e3o configurada');
+  let r;
+  try{r=await fetch(c.url+'/api/gestor/v1'+caminho,Object.assign({cache:'no-store',headers:{'Authorization':'Bearer '+c.token,'Content-Type':'application/json'}},opcoes||{}));}
+  catch(e){integReg(sis).ultimo_erro='sem resposta';integReg(sis).ultimo_erro_em=new Date().toISOString();
+    throw new Error('o '+nome+' n\u00e3o respondeu (internet, endere\u00e7o ou endere\u00e7o do Gestor n\u00e3o cadastrado l\u00e1)');}
+  let j=null;try{j=await r.json();}catch(e){}
+  if(!r.ok||!j||!j.ok){const msg=(j&&j.erro)||('erro '+r.status);integReg(sis).ultimo_erro=msg;integReg(sis).ultimo_erro_em=new Date().toISOString();
+    throw new Error(r.status===401?'token recusado pelo '+nome+' (troque o token em Configura\u00e7\u00f5es)':msg);}
+  integReg(sis).ultimo_ok=new Date().toISOString();
+  return j;}
+async function integTenants(sis){
+  const j=await integChamar(sis,'/tenants');
+  if(!DB.config.tenants_cache)DB.config.tenants_cache={};
+  DB.config.tenants_cache[sis]={em:new Date().toISOString(),lista:(j.tenants||[]).map(t=>({sub:t.sub,situacao:t.situacao||'',pago_ate:t.pago_ate||''}))};
+  salvarDB();return DB.config.tenants_cache[sis].lista;}
+function tenantsCache(sis){return ((DB.config.tenants_cache||{})[sis]||{}).lista||[];}
+// ----- contrato: quais tenants ele cobre -----
+function ctTenantsMarcados(){return [...document.querySelectorAll('#ct-tenants input.ct-tenant:checked')].map(i=>i.value);}
+function ctRenderTenants(marcados){
+  const wrap=document.getElementById('ct-tenants-wrap');if(!wrap)return;
+  const sis=document.getElementById('ct-sistema').value,ligado=document.getElementById('ct-tiposerv').value==='sistemas'&&!!SISTEMAS_CT[sis];
+  wrap.classList.toggle('oculto',!ligado);if(!ligado)return;
+  marcados=marcados||ctTenantsMarcados();
+  const lista=tenantsCache(sis),subs=lista.map(t=>t.sub),extras=marcados.filter(m=>!subs.includes(m));
+  const ROT={em_dia:'em dia',atrasada:'atrasada',atrasado:'atrasado',vencida:'vencida',bloqueada:'bloqueada',bloqueado:'bloqueado',sem_controle:'sem controle de pagamento'};
+  document.getElementById('ct-tenants').innerHTML=lista.map(t=>`<label class="ct-ten"><input type="checkbox" class="ct-tenant" value="${esc(t.sub)}"${marcados.includes(t.sub)?' checked':''}><b>${esc(t.sub)}</b><span class="dim" style="font-size:12px">${esc(ROT[t.situacao]||t.situacao||'')}</span></label>`).join('')
+    +extras.map(sub=>`<label class="ct-ten"><input type="checkbox" class="ct-tenant" value="${esc(sub)}" checked><b>${esc(sub)}</b><span class="tag tag-pendente">n\u00e3o est\u00e1 mais na lista do sistema</span></label>`).join('');
+  const info=document.getElementById('ct-tenants-info'),c=(DB.config.tenants_cache||{})[sis];
+  if(!integPronta(sis))info.innerHTML='Para listar os tenants, ligue a integra\u00e7\u00e3o em <b>Configura\u00e7\u00f5es \u2192 Integra\u00e7\u00e3o com sistemas</b>.';
+  else if(!lista.length)info.textContent='Clique em "Atualizar lista" para buscar os tenants do '+SISTEMAS_CT[sis]+'.';
+  else info.textContent='Lista do '+SISTEMAS_CT[sis]+' de '+fmtDataHoraBR(c&&c.em)+'. Marque os tenants que este contrato cobre: ao receber, todos recebem o "Pagou".';}
+async function ctAtualizarTenants(silencioso){
+  const sis=document.getElementById('ct-sistema').value;if(!SISTEMAS_CT[sis])return;
+  if(!integPronta(sis)){if(!silencioso)toast('Ligue a integra\u00e7\u00e3o com o '+SISTEMAS_CT[sis]+' em Configura\u00e7\u00f5es primeiro.','erro');return;}
+  const marc=ctTenantsMarcados(),info=document.getElementById('ct-tenants-info');
+  if(info)info.textContent='Buscando os tenants do '+SISTEMAS_CT[sis]+'...';
+  try{const l=await integTenants(sis);if(document.getElementById('ct-sistema').value!==sis)return;ctRenderTenants(marc);if(!silencioso)toast(l.length+' tenant(s) no '+SISTEMAS_CT[sis]+'.','sucesso');}
+  catch(e){if(document.getElementById('ct-sistema').value===sis)ctRenderTenants(marc);if(info)info.innerHTML='<span class="integ-erro">N\u00e3o consegui buscar a lista: '+esc(e.message)+'</span>';if(!silencioso)toast('N\u00e3o consegui buscar a lista: '+e.message,'erro');}}
+// ----- cobrança -> sistema/tenants (do contrato, ou do que ficou guardado se o contrato foi exclu\u00eddo) -----
+function alvoIntegracao(chave){
+  let ct=null,snap=null;chave=String(chave||'');
+  if(chave.startsWith('com:')){snap=(DB.cobrancas||[]).find(c=>'com:'+c.id===chave)||null;if(snap)ct=DB.contratos.find(x=>x.id===snap.contrato_id)||null;}
+  else if(chave.startsWith('nota:')){snap=DB.notas.find(n=>'nota:'+n.id===chave)||null;
+    if(snap){ct=snap.contrato_id?DB.contratos.find(x=>x.id===snap.contrato_id)||null:null;
+      if(!ct){const cb=(DB.cobrancas||[]).find(c=>c.nota_id===snap.id);if(cb)ct=DB.contratos.find(x=>x.id===cb.contrato_id)||null;}}}
+  if(!snap)return null;
+  const sistema=ct?(ct.tipo_servico==='sistemas'?ct.sistema:''):(snap.sistema||'');
+  const tenants=ct?(ct.tenants||[]):(snap.tenants||[]);
+  if(!SISTEMAS_CT[sistema]||!tenants.length)return null;
+  return {sistema,tenants:tenants.slice()};}
+function avisoPendente(chave){const reg=(DB.integ_pagos||{})[chave];if(!reg)return false;
+  if(!(DB.receber_recebidos||[]).includes(chave))return false;
+  return (reg.lista||[]).some(sub=>!(reg.tenants&&reg.tenants[sub]&&reg.tenants[sub].ok));}
+function avisosPendentes(){return Object.keys(DB.integ_pagos||{}).filter(avisoPendente);}
+function integStatusHtml(i){
+  const reg=(DB.integ_pagos||{})[i.chave];
+  if(!i.recebido){const alvo=alvoIntegracao(i.chave);
+    return alvo?`<span class="integ-linha integ-espera">Ao marcar recebido: "Pagou" no ${SISTEMAS_CT[alvo.sistema]} (${esc(alvo.tenants.join(', '))})</span>`:'';}
+  if(!reg)return '';
+  const nome=SISTEMAS_CT[reg.sistema]||reg.sistema,lista=reg.lista||[];
+  if(AVISANDO.has(i.chave))return `<span class="integ-linha integ-espera">Avisando o ${nome}...</span>`;
+  const oks=lista.filter(s=>reg.tenants&&reg.tenants[s]&&reg.tenants[s].ok),falhas=lista.filter(s=>!oks.includes(s));
+  let h='';
+  if(oks.length)h+=`<span class="integ-linha integ-ok" title="${esc(oks.map(s=>s+': pago at\u00e9 '+brdata(reg.tenants[s].quitado||'')+' ('+fmtDataHoraBR(reg.tenants[s].em)+')').join(' \u00b7 '))}">\u2713 ${nome}: Pagou registrado em ${esc(oks.join(', '))}</span>`;
+  if(falhas.length){const err=falhas.map(s=>reg.tenants&&reg.tenants[s]&&reg.tenants[s].erro).filter(Boolean)[0]||'ainda n\u00e3o avisado';
+    h+=`<span class="integ-linha integ-erro" title="${esc(err)}">\u26a0 ${nome} n\u00e3o confirmou: ${esc(falhas.join(', '))} \u2014 ${esc(err)}<span class="link-acao" onclick="avisarSistemas('${i.chave}')">Tentar de novo</span></span>`;}
+  return h;}
+async function avisarSistemas(chave){
+  if(AVISANDO.has(chave))return;
+  const base=(DB.integ_pagos||{})[chave];if(!base)return;
+  const sistema=base.sistema,nome=SISTEMAS_CT[sistema]||sistema,lista=(base.lista||[]).slice();
+  const res=Object.assign({},base.tenants||{});
+  const item=montarReceber().find(i=>i.chave===chave)||{};
+  AVISANDO.add(chave);atualizarTelasIntegracao();
+  for(const sub of lista){
+    if(res[sub]&&res[sub].ok)continue;
+    try{const j=await integChamar(sistema,'/tenants/'+encodeURIComponent(sub)+'/pagou',{method:'POST',
+          body:JSON.stringify({ref:chave,origem:('Gestor de TI: '+(item.cliente||'')+' \u00b7 '+(item.doc||'')).slice(0,120)})});
+      res[sub]={ok:true,quitado:j.quitado||'',repetido:!!j.repetido,em:new Date().toISOString()};}
+    catch(e){res[sub]={ok:false,erro:e.message,em:new Date().toISOString()};}}
+  AVISANDO.delete(chave);
+  if(!DB.integ_pagos)DB.integ_pagos={};          // o DB pode ter sido recarregado da nuvem durante os avisos
+  DB.integ_pagos[chave]=Object.assign({},DB.integ_pagos[chave]||base,{tenants:res});
+  salvarDB();atualizarTelasIntegracao();
+  const oks=lista.filter(s=>res[s].ok),falhas=lista.filter(s=>!res[s].ok);
+  if(!falhas.length)toast(nome+' avisado: Pagou registrado em '+oks.join(', ')+'.','sucesso');
+  else toast(nome+' n\u00e3o confirmou '+falhas.join(', ')+': '+res[falhas[0]].erro+'. Use "Tentar de novo" em Contas a receber.','erro');}
+function atualizarTelasIntegracao(){
+  if(!document.getElementById('view-receber').classList.contains('oculto'))renderReceber();
+  if(!document.getElementById('view-dash').classList.contains('oculto'))renderInicio();}
+// ----- Configurações -----
+function integStatusTexto(sis){
+  const c=integCfg(sis),i=(DB.config.integracoes||{})[sis]||{},n=tenantsCache(sis).length;
+  if(!c.token)return '<span class="tag tag-neutro">n\u00e3o configurado</span>';
+  const ok=i.ultimo_ok&&(!i.ultimo_erro_em||i.ultimo_ok>=i.ultimo_erro_em);
+  if(ok)return `<span class="tag tag-ok">conectado</span> <span class="dim">\u00faltimo contato em ${fmtDataHoraBR(i.ultimo_ok)}${n?' \u00b7 '+n+' tenant(s)':''}</span>`;
+  if(i.ultimo_erro)return `<span class="tag tag-atraso">sem conex\u00e3o</span> <span class="dim">${esc(i.ultimo_erro)} (${fmtDataHoraBR(i.ultimo_erro_em)})</span>`;
+  return '<span class="tag tag-pendente">token guardado, ainda n\u00e3o testado</span>';}
+function renderIntegracoesConfig(){
+  const box=document.getElementById('integ-sistemas');if(!box)return;
+  box.innerHTML=Object.keys(SISTEMAS_CT).map(sis=>{const c=integCfg(sis),nome=SISTEMAS_CT[sis];
+    return `<div class="integ-sis"><h3>${nome}</h3><div class="form-grid">
+      <label>Endere\u00e7o do ${nome}<input id="integ-url-${sis}" value="${esc(c.url)}" placeholder="${INTEG_PADRAO[sis]}" autocomplete="off"></label>
+      <label>Token<input id="integ-tok-${sis}" type="password" autocomplete="off" placeholder="${c.token?'guardado \u2014 cole outro s\u00f3 para trocar':'cole o token gerado no '+nome}"></label></div>
+      <div class="acoes-linha"><button class="btn btn-primario" onclick="salvarIntegracao('${sis}')">Salvar e testar</button>${c.token?`<button class="btn btn-secundario" onclick="testarIntegracao('${sis}')">Testar conex\u00e3o</button><button class="btn btn-perigo" onclick="removerIntegracao('${sis}')">Remover token</button>`:''}</div>
+      <p class="integ-st" id="integ-st-${sis}">${integStatusTexto(sis)}</p></div>`;}).join('');}
+async function salvarIntegracao(sis){
+  const url=(document.getElementById('integ-url-'+sis).value||'').trim().replace(/\/+$/,'')||INTEG_PADRAO[sis];
+  if(!/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(url)){toast('Endere\u00e7o inv\u00e1lido: use https://dominio (sem caminho).','erro');return;}
+  const tok=(document.getElementById('integ-tok-'+sis).value||'').trim();
+  if(tok&&!/^\S{20,200}$/.test(tok)){toast('Esse token n\u00e3o parece certo. Copie de novo do sistema.','erro');return;}
+  const r=integReg(sis);r.url=url;if(tok){r.token=tok;delete r.ultimo_ok;delete r.ultimo_erro;delete r.ultimo_erro_em;}
+  if(!r.token){salvarDB();renderIntegracoesConfig();toast('Endere\u00e7o salvo. Falta o token.','erro');return;}
+  salvarDB();await testarIntegracao(sis);}
+async function testarIntegracao(sis){
+  const st=document.getElementById('integ-st-'+sis);if(st)st.innerHTML='<span class="dim">Testando...</span>';
+  try{const l=await integTenants(sis);toast(SISTEMAS_CT[sis]+' conectado: '+l.length+' tenant(s).','sucesso');}
+  catch(e){salvarDB();toast(e.message,'erro');}
+  renderIntegracoesConfig();}
+function removerIntegracao(sis){
+  if(!confirm('Remover o token do '+SISTEMAS_CT[sis]+'? O Gestor para de avisar os pagamentos at\u00e9 voc\u00ea colar um token de novo.'))return;
+  const r=integReg(sis);delete r.token;delete r.ultimo_ok;delete r.ultimo_erro;delete r.ultimo_erro_em;
+  salvarDB();renderIntegracoesConfig();toast('Token removido.','sucesso');}
 
 // ================== Navegação ==================
 const VIEW_NAV={};
@@ -2125,7 +2289,7 @@ function marcarTodosCT(el){document.querySelectorAll('.chk-ct:not(:disabled)').f
 const TIPOS_SERV_CT={desenvolvimento:'Desenvolvimento',ambiente:'TI / Ambiente',sistemas:'Sistemas'};
 const SISTEMAS_CT={vrmedsuite:'VRMEDSUITE',vrcommerce:'VRCOMMERCE'};
 function rotTipoServ(tipo,sistema){const t=TIPOS_SERV_CT[tipo]||'';return t&&tipo==='sistemas'&&SISTEMAS_CT[sistema]?t+' \u00b7 '+SISTEMAS_CT[sistema]:t;}
-function ctToggleSistema(){const sis=document.getElementById('ct-tiposerv').value==='sistemas';document.getElementById('ct-sistema-wrap').classList.toggle('oculto',!sis);if(!sis)document.getElementById('ct-sistema').value='';}
+function ctToggleSistema(){const sis=document.getElementById('ct-tiposerv').value==='sistemas';document.getElementById('ct-sistema-wrap').classList.toggle('oculto',!sis);if(!sis)document.getElementById('ct-sistema').value='';ctRenderTenants();}
 function statusContratoMes(ct,mes){
   if(!ct.ativo)return {k:'inativo',h:'<span class="tag tag-neutro">inativo</span>'};
   const cob=cobrancaDe(ct.id,mes);
@@ -2151,7 +2315,7 @@ function renderContratos(){
   const rows=lista.map(ct=>{
     const c=DB.clientes.find(x=>x.id==ct.cliente_id)||{};
     const st=statusContratoMes(ct,mes);
-    const tsv=rotTipoServ(ct.tipo_servico,ct.sistema);
+    const tsv=rotTipoServ(ct.tipo_servico,ct.sistema)+(ct.tipo_servico==='sistemas'&&(ct.tenants||[]).length?' ('+ct.tenants.join(', ')+')':'');
     const cobr=ct.tipo==='comunicado'?'E-mail':'NFS-e';
     const emit=ct.tipo!=='comunicado'?nomeEmit(emitContrato(ct)):'';
     const venc=vencContrato(ct,mes);
@@ -2178,7 +2342,7 @@ function abrirNovoContrato(){
   if(!DB.clientes.length){toast('Cadastre um cliente primeiro.','erro');return;}
   document.getElementById('ct-id').value='';selectClientes('ct-cliente','');
   document.getElementById('ct-valor').value='';document.getElementById('ct-venc').value='10';
-  document.getElementById('ct-tipo').value='nfse';document.getElementById('ct-ativo').value='1';document.getElementById('ct-tiposerv').value='';document.getElementById('ct-sistema').value='';ctToggleSistema();
+  document.getElementById('ct-tipo').value='nfse';document.getElementById('ct-ativo').value='1';document.getElementById('ct-tiposerv').value='';document.getElementById('ct-sistema').value='';ctToggleSistema();ctRenderTenants([]);
   document.getElementById('ct-desc').value='';document.getElementById('ct-obs').value='';
   optsEmitente('ct-emitente','','O mesmo do cliente');
   document.getElementById('modal-contrato-titulo').textContent='Novo contrato';
@@ -2189,7 +2353,7 @@ function editarContrato(id){
   const ct=DB.contratos.find(x=>x.id===id);if(!ct)return;
   document.getElementById('ct-id').value=ct.id;selectClientes('ct-cliente',ct.cliente_id);
   document.getElementById('ct-valor').value=ct.valor||'';document.getElementById('ct-venc').value=ct.venc_dia||'';
-  document.getElementById('ct-tipo').value=ct.tipo||'nfse';document.getElementById('ct-ativo').value=ct.ativo?'1':'0';document.getElementById('ct-tiposerv').value=ct.tipo_servico||'';document.getElementById('ct-sistema').value=ct.sistema||'';ctToggleSistema();
+  document.getElementById('ct-tipo').value=ct.tipo||'nfse';document.getElementById('ct-ativo').value=ct.ativo?'1':'0';document.getElementById('ct-tiposerv').value=ct.tipo_servico||'';document.getElementById('ct-sistema').value=ct.sistema||'';ctToggleSistema();ctRenderTenants(ct.tenants||[]);if(ct.tipo_servico==='sistemas'&&ct.sistema)ctAtualizarTenants(true);
   document.getElementById('ct-desc').value=ct.descricao||'';document.getElementById('ct-obs').value=ct.obs||'';
   optsEmitente('ct-emitente',ct.emitente||'','O mesmo do cliente');
   document.getElementById('modal-contrato-titulo').textContent='Editar contrato';
@@ -2205,7 +2369,11 @@ function salvarContrato(){
   if(!tipoServ){toast('Selecione o tipo de servi\u00e7o.','erro');return;}
   const sistema=tipoServ==='sistemas'?document.getElementById('ct-sistema').value:'';
   if(tipoServ==='sistemas'&&!sistema){toast('Escolha qual sistema (VRMEDSUITE ou VRCOMMERCE).','erro');return;}
-  const d={cliente_id:cid,valor:valor,tipo_servico:tipoServ,sistema:sistema,venc_dia:parseInt(document.getElementById('ct-venc').value)||10,
+  const tenants=tipoServ==='sistemas'?ctTenantsMarcados():[];
+  if(tipoServ==='sistemas'&&!tenants.length){
+    if(tenantsCache(sistema).length){toast('Marque ao menos um tenant que este contrato cobre.','erro');return;}
+    if(!confirm('Nenhum tenant marcado: quando a cobran\u00e7a for recebida, nenhum sistema ser\u00e1 avisado. Salvar assim mesmo?'))return;}
+  const d={cliente_id:cid,valor:valor,tipo_servico:tipoServ,sistema:sistema,tenants:tenants,venc_dia:parseInt(document.getElementById('ct-venc').value)||10,
     tipo:document.getElementById('ct-tipo').value,ativo:document.getElementById('ct-ativo').value==='1',
     descricao:document.getElementById('ct-desc').value.trim(),obs:document.getElementById('ct-obs').value.trim(),emitente:document.getElementById('ct-emitente').value};
   const id=document.getElementById('ct-id').value;
@@ -2224,9 +2392,9 @@ function excluirContratoId(id){
 // guarda nas cobranças/notas o que hoje vem do contrato, para continuarem certas sem ele
 function fotografarCobrancasContrato(ct,cli){
   DB.cobrancas.filter(c=>c.contrato_id==ct.id).forEach(c=>{c.cliente_id=c.cliente_id||ct.cliente_id;c.cliente_nome=c.cliente_nome||cli;
-    if(c.competencia&&!c.venc)c.venc=vencISO(ct,c.competencia);if(!c.tipo_servico&&ct.tipo_servico)c.tipo_servico=ct.tipo_servico;if(!c.sistema&&ct.sistema)c.sistema=ct.sistema;});
+    if(c.competencia&&!c.venc)c.venc=vencISO(ct,c.competencia);if(!c.tipo_servico&&ct.tipo_servico)c.tipo_servico=ct.tipo_servico;if(!c.sistema&&ct.sistema)c.sistema=ct.sistema;if(!c.tenants&&(ct.tenants||[]).length)c.tenants=ct.tenants.slice();if(!c.tipo_servico_ct)c.tipo_servico_ct=ct.tipo_servico||'';});
   DB.notas.filter(n=>n.contrato_id==ct.id).forEach(n=>{const comp=competenciaNota(n);if(comp&&!n.venc_contrato)n.venc_contrato=vencISO(ct,comp);
-    if(!n.tipo_servico&&ct.tipo_servico)n.tipo_servico=ct.tipo_servico;if(!n.sistema&&ct.sistema)n.sistema=ct.sistema;});
+    if(!n.tipo_servico&&ct.tipo_servico)n.tipo_servico=ct.tipo_servico;if(!n.sistema&&ct.sistema)n.sistema=ct.sistema;if(!n.tenants&&(ct.tenants||[]).length)n.tenants=ct.tenants.slice();});
 }
 function descContrato(ct){return ct.descricao||emitContrato(ct).desc||DB.config.desc||'';}
 function mensagemContrato(ct,mes){
@@ -2870,7 +3038,7 @@ function excluirNota(id){
 }
 
 // ================== Config ==================
-function carregarConfigForm(){const c=DB.config;if(document.getElementById('cfg-g-cid')){document.getElementById('cfg-g-cid').value=gCid();document.getElementById('cfg-g-sec').value=gSec();document.getElementById('cfg-g-origem').value=location.origin;document.getElementById('cfg-g-redirect').value=gRedirectUri();gAtualizarBotao();}document.getElementById('cfg-banco').value=c.banco||'';document.getElementById('cfg-pix-cpf').value=c.pix_cpf||'';document.getElementById('cfg-emit-nome').value=c.emit_nome||'';document.getElementById('cfg-emit-cpf').value=c.emit_cpf||'';renderCfgEmitentes();document.getElementById('cfg-repo').value=GH_REPO;document.getElementById('cfg-token').value='';}
+function carregarConfigForm(){if(typeof renderIntegracoesConfig==='function')renderIntegracoesConfig();const c=DB.config;if(document.getElementById('cfg-g-cid')){document.getElementById('cfg-g-cid').value=gCid();document.getElementById('cfg-g-sec').value=gSec();document.getElementById('cfg-g-origem').value=location.origin;document.getElementById('cfg-g-redirect').value=gRedirectUri();gAtualizarBotao();}document.getElementById('cfg-banco').value=c.banco||'';document.getElementById('cfg-pix-cpf').value=c.pix_cpf||'';document.getElementById('cfg-emit-nome').value=c.emit_nome||'';document.getElementById('cfg-emit-cpf').value=c.emit_cpf||'';renderCfgEmitentes();document.getElementById('cfg-repo').value=GH_REPO;document.getElementById('cfg-token').value='';}
 function salvarConfig(){DB.config=Object.assign({},DB.config,{banco:document.getElementById('cfg-banco').value,pix_cpf:document.getElementById('cfg-pix-cpf').value,emit_nome:document.getElementById('cfg-emit-nome').value,emit_cpf:document.getElementById('cfg-emit-cpf').value});lerCfgEmitentes();salvarDB();toast('Configurações salvas.','sucesso');}
 
 // ================== Importar agenda do Outlook (.ics) ==================
@@ -3940,6 +4108,7 @@ function receberFiltrado(){
     if(fg&&i.grupo!==fg)return false;
     if(fs==='recebido'&&!i.recebido)return false;
     if(fs==='pendente'&&i.recebido)return false;
+    if(fs==='aviso'&&!avisoPendente(i.chave))return false;
     return true;
   }).sort((a,b)=>(a.data||'').localeCompare(b.data||''));
 }
@@ -3965,8 +4134,9 @@ function renderReceber(){
   const rows=lista.map(i=>{
     const seloG=`<span class="tag" style="background:${corGrupoReceber(i.grupo)};color:${corTxtGrupoReceber(i.grupo)}">${i.grupo}</span>`;
     const st=i.recebido?'<span class="tag tag-autorizada">recebido</span>':'<span class="tag tag-portal">a receber</span>';
+    const integ=integStatusHtml(i);   // no celular, com a linha da integra\u00e7\u00e3o a c\u00e9lula empilha (cel-desc)
     return `<tr><td data-rot="Data de vencimento">${brdata(i.data)}</td>`
-      +`<td data-rot="Cliente"><b>${esc(i.cliente)}</b><br><span class="dim" style="font-size:12px">${esc(i.doc)}</span></td>`
+      +`<td data-rot="Cliente"${integ?' class="cel-desc cel-integ"':''}><b>${esc(i.cliente)}</b><br><span class="dim" style="font-size:12px">${esc(i.doc)}</span>${integ}</td>`
       +`<td data-rot="Grupo">${seloG}</td>`
       +`<td data-rot="Valor">R$ ${i.valor.toFixed(2)}</td>`
       +`<td data-rot="Status">${st}</td>`
@@ -3993,9 +4163,22 @@ function editarVencReceber(chave){
 }
 function alternarRecebido(chave){
   if(!Array.isArray(DB.receber_recebidos))DB.receber_recebidos=[];
-  const i=DB.receber_recebidos.indexOf(chave);
-  if(i>=0)DB.receber_recebidos.splice(i,1);else DB.receber_recebidos.push(chave);
+  const i=DB.receber_recebidos.indexOf(chave),marcando=i<0;
+  const alvo=alvoIntegracao(chave),reg=(DB.integ_pagos||{})[chave];
+  const algumOk=!!(reg&&Object.values(reg.tenants||{}).some(t=>t&&t.ok));
+  if(alvo&&marcando){
+    const sis=SISTEMAS_CT[alvo.sistema];
+    const msg=integPronta(alvo.sistema)
+      ?`Marcar como recebido e dar "Pagou" no ${sis} para: ${alvo.tenants.join(', ')}?`
+      :`Marcar como recebido? A integra\u00e7\u00e3o com o ${sis} ainda n\u00e3o est\u00e1 configurada: o "Pagou" em ${alvo.tenants.join(', ')} fica pendente para avisar depois.`;
+    if(!confirm(msg))return;}
+  if(!marcando&&reg&&algumOk&&!confirm(`Voltar para "a receber"? O "Pagou" j\u00e1 registrado no ${SISTEMAS_CT[reg.sistema]||'sistema'} N\u00c3O \u00e9 desfeito l\u00e1 (se precisar, ajuste na tela do sistema).`))return;
+  if(marcando)DB.receber_recebidos.push(chave);else DB.receber_recebidos.splice(i,1);
+  if(!marcando&&reg&&!algumOk)delete DB.integ_pagos[chave];
+  if(marcando&&alvo){if(!DB.integ_pagos)DB.integ_pagos={};
+    if(!DB.integ_pagos[chave])DB.integ_pagos[chave]={sistema:alvo.sistema,lista:alvo.tenants.slice(),tenants:{},criado:new Date().toISOString()};}
   salvarDB();renderReceber();
+  if(marcando&&alvo)avisarSistemas(chave);
 }
 function imprimirRelatorioReceber(){
   const lista=receberFiltrado();
@@ -4352,8 +4535,13 @@ function exportarExcelOS(){
 
 // ================== Backup ==================
 function baixarArquivo(blob,nome){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
-function exportarBackup(){baixarArquivo(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}),'backup-gestor-ti.json');toast('Backup baixado!','sucesso');}
-function importarBackup(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.clientes||!d.agendamentos)throw new Error('inv');if(!confirm('Isso substitui os dados atuais pelos do backup. Continuar?'))return;DB=Object.assign(dbPadrao(),d);salvarDB();rerenderTudo();toast('Backup restaurado!','sucesso');}catch(e){toast('Arquivo de backup inválido.','erro');}input.value='';};r.readAsText(f);}
+function exportarBackup(){
+  // o arquivo de backup fica fora da criptografia: vai SEM os tokens da integra\u00e7\u00e3o com os sistemas
+  const copia=JSON.parse(JSON.stringify(DB));Object.values((copia.config||{}).integracoes||{}).forEach(i=>{if(i)delete i.token;});
+  baixarArquivo(new Blob([JSON.stringify(copia,null,2)],{type:'application/json'}),'backup-gestor-ti.json');toast('Backup baixado!','sucesso');}
+function importarBackup(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.clientes||!d.agendamentos)throw new Error('inv');if(!confirm('Isso substitui os dados atuais pelos do backup. Continuar?'))return;const tokAtuais=JSON.parse(JSON.stringify((DB.config||{}).integracoes||{}));DB=Object.assign(dbPadrao(),d);
+    // o backup vem sem os tokens da integra\u00e7\u00e3o: mant\u00e9m os que j\u00e1 estavam neste aparelho
+    Object.keys(tokAtuais).forEach(sis=>{const t=tokAtuais[sis]&&tokAtuais[sis].token;if(!t)return;if(!DB.config.integracoes)DB.config.integracoes={};const i=DB.config.integracoes[sis]||(DB.config.integracoes[sis]={});if(!i.token)i.token=t;});salvarDB();rerenderTudo();toast('Backup restaurado!','sucesso');}catch(e){toast('Arquivo de backup inválido.','erro');}input.value='';};r.readAsText(f);}
 
 // ================== Início ==================
 limparContasPagasDaAgenda();
