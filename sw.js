@@ -1,34 +1,10 @@
-// Service worker do Gestor de TI — cache do app para instalar e abrir offline.
-// Estrategia: network-first para a navegacao (sempre pega a versao mais nova quando ha internet),
-// com fallback para o cache quando estiver offline.
-const CACHE = "gestorti-v1";
-
-self.addEventListener("install", (e) => {
-  self.skipWaiting();
-});
-
-self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys().then((nomes) =>
-      Promise.all(nomes.filter((n) => n !== CACHE).map((n) => caches.delete(n)))
-    ).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener("fetch", (e) => {
-  const req = e.request;
-  // So tratamos navegacao para a propria pagina (o index.html).
-  if (req.mode === "navigate") {
-    e.respondWith(
-      fetch(req)
-        .then((r) => {
-          const copia = r.clone();
-          caches.open(CACHE).then((c) => c.put(req, copia));
-          return r;
-        })
-        .catch(() =>
-          caches.match(req).then((m) => m || caches.match("./") || caches.match("index.html"))
-        )
-    );
+// O Gestor de TI mudou de endereço. Este arquivo só desliga o app antigo nos aparelhos em que ele estava instalado.
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (e) => e.waitUntil((async () => {
+  await caches.delete("gestorti-v1");
+  await self.registration.unregister();
+  // uma aba antiga esquecida aberta continuaria sincronizando com o Google: recarrega para cair no endereço novo
+  for (const c of await self.clients.matchAll({ type: "window", includeUncontrolled: true })) {
+    if (c.url.startsWith(self.registration.scope)) c.navigate(c.url).catch(() => {});
   }
-});
+})()));
